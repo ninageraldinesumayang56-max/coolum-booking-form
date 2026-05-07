@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Consultation Booking — Coolum Tile & Stone Studio</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; padding: 2rem 1rem; }
+.form-card { background: #fff; border-radius: 8px; border: 1px solid #e0e0e0; padding: 2rem; max-width: 640px; margin: 0 auto; }
+.form-intro { font-size: 13px; color: #555; margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+label { font-size: 13px; color: #333; font-weight: 500; }
+.req { color: #e05a2b; }
+input[type=text], input[type=email], input[type=date], select, textarea {
+  width: 100%; font-size: 13px; padding: 7px 10px;
+  border: 1px solid #c8c8c8; border-radius: 4px; background: #fff; color: #333;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: #00a4bd; box-shadow: 0 0 0 2px rgba(0,164,189,0.15);
+}
+textarea { resize: vertical; min-height: 80px; }
+.phone-wrap { display: flex; }
+.phone-flag { display: flex; align-items: center; padding: 7px 10px; border: 1px solid #c8c8c8; border-right: none; border-radius: 4px 0 0 4px; background: #f9f9f9; font-size: 13px; color: #333; white-space: nowrap; }
+.phone-input { border-radius: 0 4px 4px 0 !important; }
+.ms-wrap { position: relative; }
+.ms-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border: 1px solid #c8c8c8; border-radius: 4px; background: #fff; cursor: pointer; font-size: 13px; color: #333; text-align: left; min-height: 34px; }
+.ms-trigger.open { border-color: #00a4bd; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 2px rgba(0,164,189,0.15); }
+.ms-placeholder { color: #999; }
+.ms-panel { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid #00a4bd; border-top: none; border-radius: 0 0 4px 4px; z-index: 200; max-height: 200px; overflow-y: auto; box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
+.ms-panel.open { display: block; }
+.ms-search { padding: 8px; border-bottom: 1px solid #eee; }
+.ms-search input { width: 100%; padding: 5px 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 12px; color: #333; background: #f9f9f9; }
+.ms-search input:focus { outline: none; border-color: #00a4bd; }
+.ms-option { display: flex; align-items: center; gap: 8px; padding: 7px 10px; cursor: pointer; font-size: 12px; color: #333; }
+.ms-option:hover { background: #f0fbfc; }
+.ms-option input[type=checkbox] { width: 14px; height: 14px; cursor: pointer; flex-shrink: 0; accent-color: #00a4bd; }
+.ms-price { margin-left: auto; color: #888; font-size: 11px; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tag { display: inline-flex; align-items: center; gap: 4px; background: #e8f7f9; border: 1px solid #b0dde6; border-radius: 3px; padding: 2px 7px; font-size: 11px; color: #0a6c7a; }
+.tag-x { cursor: pointer; font-size: 14px; color: #0a6c7a; line-height: 1; margin-left: 2px; }
+.submit-btn { width: 100%; padding: 10px; background: #e05a2b; color: #fff; border: none; border-radius: 4px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 6px; }
+.submit-btn:hover { background: #c94e22; }
+.submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+.status { margin-top: 10px; padding: 10px 12px; border-radius: 4px; font-size: 13px; display: none; }
+.status.success { background: #e6f4ea; color: #1a6e35; border: 1px solid #a8d5b5; display: block; }
+.status.error { background: #fce8e6; color: #9b2a1a; border: 1px solid #f4b8b2; display: block; }
+.hs-footer { text-align: center; margin-top: 14px; font-size: 11px; color: #999; }
+.hs-footer span { color: #e05a2b; font-weight: 600; }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="form-card">
+  <p class="form-intro">We'd love to hear from you! Please fill out the form and we'll get back to you as soon as possible.</p>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>First Name</label>
+      <input type="text" id="firstName" placeholder="First name" />
+    </div>
+    <div class="form-group">
+      <label>Last Name</label>
+      <input type="text" id="lastName" placeholder="Last name" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Email <span class="req">*</span></label>
+    <input type="email" id="email" placeholder="email@example.com" />
+  </div>
+
+  <div class="form-group">
+    <label>Mobile Phone Number</label>
+    <div class="phone-wrap">
+      <div class="phone-flag">🇦🇺 +61</div>
+      <input type="text" id="phone" class="phone-input" placeholder="4XX XXX XXX" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Project Type</label>
+      <select id="projectType">
+        <option value="">Select...</option>
+        <option>Residential</option>
+        <option>Commercial</option>
+        <option>Industrial</option>
+        <option>Renovation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Preferred Date</label>
+      <input type="date" id="preferredDate" />
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Product Type</label>
+    <div class="ms-wrap" id="msWrap">
+      <button type="button" class="ms-trigger" id="msTrigger" onclick="toggleMS()">
+        <span id="msText" class="ms-placeholder">Select products...</span>
+        <span id="msChevron" style="font-size:12px; color:#999;">▾</span>
+      </button>
+      <div class="ms-panel" id="msPanel">
+        <div class="ms-search">
+          <input type="text" id="msSearch" placeholder="Search products..." oninput="filterMS()" onclick="event.stopPropagation()" />
+        </div>
+        <div id="msOptions"></div>
+      </div>
+    </div>
+    <div class="tags" id="msTags"></div>
+  </div>
+
+  <div class="form-group">
+    <label>Site Address</label>
+    <input type="text" id="siteAddress" placeholder="Street address" />
+  </div>
+
+  <div class="form-group">
+    <label>Current Date</label>
+    <input type="date" id="currentDate" />
+  </div>
+
+  <div class="form-group">
+    <label>Message</label>
+    <textarea id="message" placeholder="Any additional notes..."></textarea>
+  </div>
+
+  <button class="submit-btn" id="submitBtn" onclick="submitForm()">Submit</button>
+  <div class="status" id="statusMsg"></div>
+  <div class="hs-footer">Powered by <span>HubSpot</span></div>
+</div>
+
+<script>
+const API_KEY = 'pat-ap1-52af9dca-71f1-406a-82c6-ff3ca2602436';
+
+const products = [
+  { id: '101001', code: '101/001', name: 'Banksia Quartz Cobblestone Split Finish 90x90x20mm', price: '$50/M2' },
+  { id: '102619', code: '102/619', name: 'Capri Grey Light Matt 50x300', price: '$30/M2' },
+  { id: '106105', code: '106/105', name: 'Capri Salt 30x60 SurfaceTec 600x600', price: '$50/M2' },
+  { id: '128031', code: '128/031', name: '600x600 Glazed Porcelain', price: '$34/M2' },
+];
+
+let selected = new Set();
+let msOpen = false;
+
+document.getElementById('currentDate').value = new Date().toISOString().split('T')[0];
+
+function renderOptions(filter = '') {
+  const filtered = products.filter(p =>
+    p.name.toLowerCase().includes(filter.toLowerCase()) ||
+    p.code.toLowerCase().includes(filter.toLowerCase())
+  );
+  document.getElementById('msOptions').innerHTML = filtered.map(p => `
+    <div class="ms-option" onclick="toggleOpt('${p.id}')">
+      <input type="checkbox" ${selected.has(p.id) ? 'checked' : ''} onclick="event.stopPropagation();toggleOpt('${p.id}')" />
+      <span>${p.code} — ${p.name}</span>
+      <span class="ms-price">${p.price}</span>
+    </div>
+  `).join('');
+}
+
+function renderTags() {
+  document.getElementById('msTags').innerHTML = [...selected].map(id => {
+    const p = products.find(x => x.id === id);
+    return `<span class="tag">${p.code} — ${p.name}<span class="tag-x" onclick="removeOpt('${id}')">×</span></span>`;
+  }).join('');
+  const t = document.getElementById('msText');
+  if (selected.size === 0) { t.textContent = 'Select products...'; t.className = 'ms-placeholder'; }
+  else { t.textContent = `${selected.size} product${selected.size > 1 ? 's' : ''} selected`; t.className = ''; }
+}
+
+function toggleOpt(id) {
+  selected.has(id) ? selected.delete(id) : selected.add(id);
+  renderOptions(document.getElementById('msSearch').value);
+  renderTags();
+}
+
+function removeOpt(id) {
+  selected.delete(id);
+  renderOptions();
+  renderTags();
+}
+
+function toggleMS() {
+  msOpen = !msOpen;
+  document.getElementById('msPanel').classList.toggle('open', msOpen);
+  document.getElementById('msTrigger').classList.toggle('open', msOpen);
+  document.getElementById('msChevron').textContent = msOpen ? '▴' : '▾';
+  if (msOpen) { renderOptions(); setTimeout(() => document.getElementById('msSearch').focus(), 50); }
+}
+
+function filterMS() { renderOptions(document.getElementById('msSearch').value); }
+
+document.addEventListener('click', e => {
+  if (!document.getElementById('msWrap').contains(e.target) && msOpen) {
+    msOpen = false;
+    document.getElementById('msPanel').classList.remove('open');
+    document.getElementById('msTrigger').classList.remove('open');
+    document.getElementById('msChevron').textContent = '▾';
+  }
+});
+
+async function submitForm() {
+  const email = document.getElementById('email').value.trim();
+  if (!email) { showStatus('Email is required.', 'error'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const selectedProducts = [...selected].map(id => {
+    const p = products.find(x => x.id === id);
+    return `${p.code} - ${p.name} - ${p.price}`;
+  }).join('; ');
+
+  const phone = document.getElementById('phone').value.trim();
+  const properties = {
+    firstname: document.getElementById('firstName').value.trim(),
+    lastname: document.getElementById('lastName').value.trim(),
+    email,
+    phone: phone ? '+61' + phone : '',
+    project_type__coolum_: document.getElementById('projectType').value,
+    preferred_date: document.getElementById('preferredDate').value,
+    address: document.getElementById('siteAddress').value.trim(),
+    message: document.getElementById('message').value.trim(),
+    product_type: selectedProducts,
+  };
+
+  try {
+    const search = await fetch('https://api.hubapi.com/crm/v3/objects/contacts/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_KEY}` },
+      body: JSON.stringify({ filterGroups: [{ filters: [{ propertyName: 'email', operator: 'EQ', value: email }] }] })
+    });
+    const searchData = await search.json();
+
+    let result;
+    if (searchData.total > 0) {
+      const contactId = searchData.results[0].id;
+      result = await fetch(`https://api.hubapi.com/crm/v3/objects/contacts/${contactId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_KEY}` },
+        body: JSON.stringify({ properties })
+      });
+    } else {
+      result = await fetch('https://api.hubapi.com/crm/v3/objects/contacts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${API_KEY}` },
+        body: JSON.stringify({ properties })
+      });
+    }
+
+    if (result.ok) {
+      showStatus('Booking submitted successfully! Contact saved to HubSpot.', 'success');
+      btn.textContent = 'Submitted!';
+    } else {
+      const err = await result.json();
+      showStatus('Error: ' + (err.message || 'Something went wrong.'), 'error');
+      btn.disabled = false;
+      btn.textContent = 'Submit';
+    }
+  } catch (e) {
+    showStatus('Network error. Please check your connection and try again.', 'error');
+    btn.disabled = false;
+    btn.textContent = 'Submit';
+  }
+}
+
+function showStatus(msg, type) {
+  const s = document.getElementById('statusMsg');
+  s.textContent = msg;
+  s.className = 'status ' + type;
+}
+
+renderOptions();
+</script>
+</body>
+</html>
